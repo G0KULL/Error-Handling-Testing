@@ -5,6 +5,14 @@ class InventoryError(Exception):
 
 def add_items(name,quantity,price,category):
     try:
+        if not isinstance(name,str) or not name.strip():
+            raise InventoryError("Name is not string")
+        if not isinstance(quantity,int) or quantity < 0:
+            raise InventoryError('format is wrong or value less than zero')
+        if not isinstance(price,int) or price < 0:
+            raise InventoryError('format is wrong or value less than zero')
+        if not isinstance(category,str) or not name.strip():
+            raise InventoryError("category is not in string format")
         if name in inventory:
             print(f"{name} Already exist,updated quantity")
             inventory[name]['quantity']+=quantity
@@ -49,4 +57,5 @@ add_items('shorts',4,150,'Dress')
 remove_items('shirt')
 update_items('shorts',20,250)
 for x,y in sortlist_():
+
     print(f"{x}:{y}")
